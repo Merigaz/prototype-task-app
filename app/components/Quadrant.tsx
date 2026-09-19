@@ -1,11 +1,21 @@
 "use client";
 
-export default function Quadrant({ data, children }: any) {
+import { useDroppable } from "@dnd-kit/react";
+import { ReactNode, useState } from "react";
+import DroppableQuadrant from "./DroppableQuadrant";
+interface dataquadrant {
+  children: ReactNode;
+  data: any;
+  isDropped: any;
+}
+
+export default function Quadrant({ data, children }: dataquadrant) {
   const dataquadrants = data;
+
   switch (dataquadrants.quadrant) {
     case 1:
       return (
-        <section className="quadrant-matrix" key={dataquadrants.id}>
+        <section className="quadrant-matrix">
           <div className="flex flex-col">
             <h4 className="text-sm font-black text-luminous-cyan flex items-center gap-2 uppercase font-display">
               <span className="size-1.5 rounded-full bg-luminous-cyan shadow-[0_0_10px_#00F5FF]"></span>
@@ -15,6 +25,9 @@ export default function Quadrant({ data, children }: any) {
               Urgent &amp; Important
             </span>
           </div>
+          <DroppableQuadrant id={dataquadrants.id}>
+            {children}
+          </DroppableQuadrant>
         </section>
       );
 

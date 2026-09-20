@@ -1,14 +1,18 @@
-import tasksAPI from "../utilities/tasks.json";
+import { Tasks } from "../page";
 import TaskCard from "./TaskCard";
 
-export default function AllTaskListCard() {
-  const data = tasksAPI.data;
+type Props = {
+  Tasks: Tasks[];
+};
 
-  console.log(data);
+export default function AllTaskListCard({ Tasks }: Props) {
   return (
-    <div key={"AQUI TENGO QUE PONER UN IDENTIFICADOR PARA CADA LISTA"} className="h-full w-94 bg-cool-white absolute right-0 bottom-0 z-20 task-card-bg">
-      {data.map((data:any) => (
-        <TaskCard data={data} key={data.index}/>
+    <div
+      key={"AQUI TENGO QUE PONER UN IDENTIFICADOR PARA CADA LISTA"}
+      className="h-full w-94 bg-cool-white absolute right-0 bottom-0 z-20 task-card-bg"
+    >
+      {Tasks.map((tasks) => (
+        <TaskCard dataCard={tasks} key={tasks.id} />
       ))}
     </div>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useDraggable } from "@dnd-kit/react";
-import { Tasks } from "../page";
+import { Tasks } from "../app/matrix/page";
 
 type Props = {
   dataCard: Tasks;
@@ -15,7 +15,7 @@ export default function TaskCard({ dataCard }: Props) {
   return (
     <div
       ref={ref}
-      className="text-cool-white border-[0.5px] border-cool-white rounded-2xl h-24 w-full gap-2 p-4"
+      className="border-[0.5px] rounded-2xl h-24 w-full gap-2 p-4"
     >
       <h2 className="font-display">{dataCard.title}</h2>
       <p className="font-sans">{dataCard.description}</p>

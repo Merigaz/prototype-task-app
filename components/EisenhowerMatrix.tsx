@@ -1,6 +1,6 @@
 "use client";
 
-import { Matrixes, Tasks } from "../page";
+import { Matrixes, Tasks } from "../app/matrix/page";
 import Quadrant from "./Quadrant";
 
 type Props = {

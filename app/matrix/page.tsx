@@ -1,10 +1,10 @@
 "use client";
 import { useContext, useState } from "react";
-import TasksAPI from "../app/utilities/tasks.json";
-import MatrixAPI from "../app/utilities/matrix.json";
-import AllTaskListCard from "./components/AllTaskListCard";
+import TasksAPI from "../../utilities/tasks.json";
+import MatrixAPI from "../../utilities/matrix.json";
+import AllTaskListCard from "../../components/AllTaskListCard";
 import { DragDropProvider } from "@dnd-kit/react";
-import EisenhowerMatrix from "./components/EisenhowerMatrix";
+import EisenhowerMatrix from "../../components/EisenhowerMatrix";
 type MatrixAPIResponse = {
 	status: "success" | "error";
 	data: Matrixes[];

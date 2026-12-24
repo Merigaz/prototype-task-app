@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "./components.css";
+@theme inline {
+	/* Fonts */
+	--font-display: var(--font-afacad-flux);
+	--font-body: var(--font-instrument-sans);
+	--font-mono: var(--font-source-code-pro);
+
+	/* Colors — mapped to CSS vars below so they swap in dark mode */
+	--color-primary: var(--primary);
+	--color-on-primary: var(--on-primary);
+	--color-primary-container: var(--primary-container);
+	--color-on-primary-container: var(--on-primary-container);
+
+	--color-secondary: var(--secondary);
+	--color-on-secondary: var(--on-secondary);
+	--color-secondary-container: var(--secondary-container);
+	--color-on-secondary-container: var(--on-secondary-container);
+
+	--color-surface: var(--surface);
+	--color-surface-lowest: var(--surface-container-lowest);
+	--color-surface-low: var(--surface-container-low);
+	--color-surface-container: var(--surface-container);
+	--color-surface-high: var(--surface-container-high);
+	--color-on-surface: var(--on-surface);
+	--color-on-surface-variant: var(--on-surface-variant);
+	--color-outline: var(--outline);
+	--color-outline-variant: var(--outline-variant);
+
+	/* Quadrant + semantic */
+	--color-q1: var(--q1-do);
+	--color-q1-container: var(--q1-do-container);
+	--color-q2: var(--q2-schedule);
+	--color-q2-container: var(--q2-schedule-container);
+	--color-q3: var(--q3-delegate);
+	--color-q3-container: var(--q3-delegate-container);
+	--color-q4: var(--q4-eliminate);
+	--color-q4-container: var(--q4-eliminate-container);
+	--color-success: var(--success);
+	--color-success-container: var(--success-container);
+	--color-error: var(--error);
+	--color-on-error: var(--on-error);
+	--color-error-container: var(--error-container);
+	--color-on-error-container: var(--on-error-container);
+
+	/* Radius */
+	--radius-sm: 8px;
+	--radius-DEFAULT: 10px;
+	--radius-md: 14px;
+	--radius-lg: 20px;
+	--radius-full: 9999px;
+
+	/* Spacing (overrides Tailwind's scale names you use most) */
+	--spacing-gutter-xs: 4px;
+	--spacing-gutter-sm: 8px;
+	--spacing-gutter-md: 12px;
+	--spacing-gutter-lg: 16px;
+	--spacing-gutter-xl: 24px;
+	--spacing-section: 32px;
+	--spacing-page: 16px;
+
+	/* Motion */
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
+	--duration-fast: 120ms;
+	--duration-view: 220ms;
+
+	/* Typography scale — use as text-display-md, text-headline-lg, etc. */
+	--text-display-md: 36px;
+	--text-display-md--line-height: 42px;
+	--text-display-md--letter-spacing: -0.5px;
+	--text-display-md--font-weight: 700;
+
+	--text-display-md-mobile: 28px;
+	--text-display-md-mobile--line-height: 34px;
+	--text-display-md-mobile--letter-spacing: -0.25px;
+	--text-display-md-mobile--font-weight: 700;
+
+	--text-headline-lg: 24px;
+	--text-headline-lg--line-height: 30px;
+	--text-headline-lg--letter-spacing: -0.25px;
+	--text-headline-lg--font-weight: 600;
+
+	--text-headline-md: 20px;
+	--text-headline-md--line-height: 26px;
+	--text-headline-md--letter-spacing: -0.15px;
+	--text-headline-md--font-weight: 600;
+
+	--text-title-md: 16px;
+	--text-title-md--line-height: 22px;
+	--text-title-md--letter-spacing: 0px;
+	--text-title-md--font-weight: 600;
+
+	--text-body-lg: 16px;
+	--text-body-lg--line-height: 24px;
+	--text-body-lg--font-weight: 400;
+
+	--text-body-md: 15px;
+	--text-body-md--line-height: 22px;
+	--text-body-md--font-weight: 400;
+
+	--text-label-lg: 15px;
+	--text-label-lg--line-height: 21px;
+	--text-label-lg--font-weight: 600;
+
+	--text-label-md: 13px;
+	--text-label-md--line-height: 18px;
+	--text-label-md--letter-spacing: 0.1px;
+	--text-label-md--font-weight: 500;
+
+	--text-label-sm: 12px;
+	--text-label-sm--line-height: 16px;
+	--text-label-sm--letter-spacing: 0.2px;
+	--text-label-sm--font-weight: 500;
+}
+
+/* ---------- Light mode (default) ---------- */
+:root {
+	--primary: #111111;
+	--on-primary: #ffffff;
+	--primary-container: #1b1b1e;
+	--on-primary-container: #f3f0f4;
+
+	--secondary: #5f5e5f;
+	--on-secondary: #ffffff;
+	--secondary-container: #f1eded;
+	--on-secondary-container: #1c1b1c;
+
+	--surface: #fafafa;
+	--surface-container-lowest: #ffffff;
+	--surface-container-low: #f7f3f2;
+	--surface-container: #f1eded;
+	--surface-container-high: #ebe7e7;
+	--on-surface: #1c1b1c;
+	--on-surface-variant: #5f5e62;
+	--outline: #77767b;
+	--outline-variant: #e4e1e7;
+
+	--q1-do: #b91c1c;
+	--q1-do-container: #fef2f2;
+	--q2-schedule: #1d4ed8;
+	--q2-schedule-container: #eff6ff;
+	--q3-delegate: #b45309;
+	--q3-delegate-container: #fffbeb;
+	--q4-eliminate: #52525b;
+	--q4-eliminate-container: #f4f4f5;
+
+	--success: #15803d;
+	--success-container: #f0fdf4;
+
+	--error: #ba1a1a;
+	--on-error: #ffffff;
+	--error-container: #ffdad6;
+	--on-error-container: #93000a;
+}
+
+/* ---------- Dark mode ---------- */
+.dark {
+	--primary: #f3f0f4;
+	--on-primary: #1b1b1e;
+	--primary-container: #e5e2e1;
+	--on-primary-container: #1b1b1e;
+
+	--secondary: #c8c5cb;
+	--on-secondary: #1c1b1c;
+	--secondary-container: #2b2a2a;
+	--on-secondary-container: #e5e2e1;
+
+	--surface: #141313;
+	--surface-container-lowest: #0e0e0e;
+	--surface-container-low: #1c1b1c;
+	--surface-container: #201f20;
+	--surface-container-high: #2b2a2a;
+	--on-surface: #e5e2e1;
+	--on-surface-variant: #c8c5cb;
+	--outline: #919095;
+	--outline-variant: #47464b;
+
+	--error: #ffb4ab;
+	--on-error: #690005;
+	--error-container: #93000a;
+	--on-error-container: #ffdad6;
+}
+
+/* ---------- Base element defaults ---------- */
+html,
+body {
+	background-color: var(--surface);
+	color: var(--on-surface);
+	font-family: var(--font-body), system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Utility: hairline border per the "elevation" rule */
+@utility hairline {
+	border: 1px solid var(--outline-variant);
+}
+
+/* Utility: view transition timing */
+@utility transition-view {
+	transition-property: all;
+	transition-duration: var(--duration-view);
+	transition-timing-function: var(--ease-standard);
+}
+
+@utility transition-fast {
+	transition-property: all;
+	transition-duration: var(--duration-fast);
+	transition-timing-function: ease-out;
+}

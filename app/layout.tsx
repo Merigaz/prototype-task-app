@@ -4,9 +4,12 @@ import {
 	Space_Grotesk,
 	Afacad_Flux,
 	Instrument_Sans,
-	Source_Code_Pro,
-} from "next/font/google";
+	Source_Code_Pro, Inter, Geist } from "next/font/google";
 import "../styles/globals.css";
+import { cn } from "@/lib/utils";
+
+const geistHeading = Geist({subsets:['latin'],variable:'--font-heading'});
+
 const afacad = Afacad_Flux({
 	subsets: ["latin"],
 	weight: ["400", "500", "600", "700"],
@@ -28,10 +31,7 @@ const sourceCode = Source_Code_Pro({
 	display: "swap",
 });
 
-const jakartaSans = Plus_Jakarta_Sans({
-	variable: "--font-sans",
-	subsets: ["latin"],
-});
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 const spaceGrotesk = Space_Grotesk({
 	variable: "--font-display",
@@ -49,7 +49,7 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
+		<html lang="en" className={cn("font-sans", inter.variable, geistHeading.variable)}>
 			<body
 				className={`${afacad.variable} ${instrument.variable} ${sourceCode.variable}`}
 			>
